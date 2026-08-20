@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerHub - Job Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-blue-600 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold">CareerHub 💼</h1>
+            <span class="text-sm bg-blue-700 px-3 py-1 rounded-full">Job Portal & Recruitment</span>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        
+        <!-- Header / Search Bar -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mb-8 flex flex-col md:flex-row gap-4 justify-between items-center">
+            <div>
+                <h2 class="text-xl font-bold text-gray-800">Find Your Dream Job</h2>
+                <p class="text-sm text-gray-500">Browse open listings and apply with a single click.</p>
+            </div>
+            <div class="w-full md:w-auto flex gap-2">
+                <input type="text" id="searchInput" placeholder="Search job title..." class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full md:w-64">
+                <button onclick="filterJobs()" class="bg-blue-600 text-white font-medium px-5 py-2 rounded-lg hover:bg-blue-700 transition">Search</button>
+            </div>
+        </div>
+
+        <!-- Job Listings Grid -->
+        <h2 class="text-lg font-bold text-gray-800 mb-4">Active Openings</h2>
+        <div id="jobGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Job cards injected by script -->
+        </div>
+    </div>
+
+    <script>
+        const jobs = [
+            { id: 1, title: 'Full Stack Developer', company: 'TechCorp Solutions', location: 'Remote', salary: '₹8L - ₹12L', type: 'Full-time' },
+            { id: 2, title: 'Frontend React Developer', company: 'WebStudio Inc', location: 'Bangalore', salary: '₹6L - ₹9L', type: 'Full-time' },
+            { id: 3, title: 'Node.js Backend Engineer', company: 'CloudScale', location: 'Mumbai', salary: '₹10L - ₹15L', type: 'Full-time' },
+            { id: 4, title: 'UI/UX Designer', company: 'CreativeMinds', location: 'Remote', salary: '₹5L - ₹8L', type: 'Contract' }
+        ];
+
+        function renderJobs(filteredJobs = jobs) {
+            const jobGrid = document.getElementById('jobGrid');
+            jobGrid.innerHTML = '';
+            
+            if (filteredJobs.length === 0) {
+                jobGrid.innerHTML = '<p class="text-gray-500 col-span-full text-center py-8">No matching jobs found.</p>';
+                return;
+            }
+
+            filteredJobs.forEach(job => {
+                jobGrid.innerHTML += `
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between hover:shadow-md transition">
+                        <div>
+                            <span class="text-xs bg-blue-50 text-blue-600 font-semibold px-2.5 py-1 rounded-full">${job.type}</span>
+                            <h3 class="font-bold text-gray-800 text-lg mt-3">${job.title}</h3>
+                            <p class="text-sm text-gray-600 font-medium">${job.company}</p>
+                            <p class="text-xs text-gray-400 mt-1">📍 ${job.location}</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <span class="font-bold text-blue-600">${job.salary}</span>
+                            <button onclick="applyJob('${job.title}')" class="bg-gray-900 text-white text-sm px-4 py-2 rounded-lg hover:bg-gray-800 transition">Apply Now</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterJobs() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = jobs.filter(j => j.title.toLowerCase().includes(query) || j.company.toLowerCase().includes(query));
+            renderJobs(filtered);
+        }
+
+        function applyJob(title) {
+            alert(`Application submitted successfully for ${title}! Recruiter dashboard updated.`);
+        }
+
+        renderJobs();
+    </script>
+</body>
+</html>
