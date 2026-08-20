@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DineDesk - Restaurant Ordering Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-amber-600 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold">DineDesk 🍔</h1>
+            <span class="text-sm bg-amber-700 px-3 py-1 rounded-full">Digital Menu & Ordering</span>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Menu Section (2 columns wide) -->
+        <div class="lg:col-span-2">
+            <h2 class="text-xl font-bold text-gray-800 mb-6">Our Menu</h2>
+            <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Menu items injected by script -->
+            </div>
+        </div>
+
+        <!-- Cart / Order Summary Section (1 column wide) -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 h-fit sticky top-24">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Your Order</h2>
+            <div id="cartItems" class="divide-y divide-gray-100 max-h-60 overflow-y-auto mb-4">
+                <p class="text-gray-500 text-sm py-4 text-center">Your cart is empty.</p>
+            </div>
+            <div class="border-t border-gray-200 pt-4 mb-6">
+                <div class="flex justify-between font-bold text-lg text-gray-800">
+                    <span>Total:</span>
+                    <span id="cartTotal">₹0</span>
+                </div>
+            </div>
+            <button onclick="checkout()" class="w-full bg-amber-600 text-white font-medium py-2 rounded-lg hover:bg-amber-700 transition">Place Order</button>
+        </div>
+    </div>
+
+    <script>
+        const menuItems = [
+            { id: 1, name: 'Margherita Pizza', price: 299, category: 'Italian', image: '🍕' },
+            { id: 2, name: 'Cheeseburger Deluxe', price: 199, category: 'Fast Food', image: '🍔' },
+            { id: 3, name: 'Creamy Pasta Alfredo', price: 349, category: 'Italian', image: '🍝' },
+            { id: 4, name: 'Chocolate Brownie', price: 149, category: 'Dessert', image: '🍫' }
+        ];
+
+        let cart = [];
+
+        function renderMenu() {
+            const menuGrid = document.getElementById('menuGrid');
+            menuGrid.innerHTML = '';
+            menuItems.forEach(item => {
+                menuGrid.innerHTML += `
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                        <div>
+                            <div class="text-4xl mb-3">${item.image}</div>
+                            <h3 class="font-bold text-gray-800 text-lg">${item.name}</h3>
+                            <p class="text-sm text-gray-500 mb-4">${item.category}</p>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-amber-600 text-lg">₹${item.price}</span>
+                            <button onclick="addToCart(${item.id})" class="bg-gray-900 text-white text-sm px-4 py-2 rounded-lg hover:bg-gray-800 transition">Add</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function addToCart(id) {
+            const item = menuItems.find(p => p.id === id);
+            cart.push(item);
+            renderCart();
+        }
+
+        function renderCart() {
+            const cartContainer = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                cartContainer.innerHTML = '<p class="text-gray-500 text-sm py-4 text-center">Your cart is empty.</p>';
+                cartTotal.textContent = '₹0';
+                return;
+            }
+
+            cartContainer.innerHTML = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                cartContainer.innerHTML += `
+                    py-2 flex justify-between items-center text-sm">
+                        <span>${item.name}</span>
+                        <div class="flex items-center gap-2">
+                            <span class="font-medium">₹${item.price}</span>
+                            <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700 text-xs font-bold">✕</button>
+                        </div>
+                    </div>
+                `;
+            });
+            cartTotal.textContent = `₹${total}`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            renderCart();
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            alert('Order placed successfully! Kitchen dashboard notified.');
+            cart = [];
+            renderCart();
+        }
+
+        renderMenu();
+    </script>
+</body>
+</html>
