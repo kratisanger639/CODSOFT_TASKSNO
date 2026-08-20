@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduManage - Student Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-indigo-600 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold">EduManage 🎓</h1>
+            <span class="text-sm bg-indigo-700 px-3 py-1 rounded-full">Admin Dashboard</span>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        
+        <!-- Stats Row -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <p class="text-sm text-gray-500 font-medium">Total Students</p>
+                <h3 id="totalStudents" class="text-3xl font-bold text-gray-800">0</h3>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <p class="text-sm text-gray-500 font-medium">Average Attendance</p>
+                <h3 class="text-3xl font-bold text-green-600">92%</h3>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <p class="text-sm text-gray-500 font-medium">Active Courses</p>
+                <h3 class="text-3xl font-bold text-indigo-600">6</h3>
+            </div>
+        </div>
+
+        <!-- Add Student Form -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-8">
+            <h2 class="text-lg font-bold text-gray-800 mb-4">Add New Student Record</h2>
+            <form id="studentForm" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <input type="text" id="name" placeholder="Full Name" required class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <input type="text" id="course" placeholder="Course / Class" required class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <input type="email" id="email" placeholder="Email Address" required class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <button type="submit" class="bg-indigo-600 text-white font-medium rounded-lg px-4 py-2 hover:bg-indigo-700 transition">Add Student</button>
+            </form>
+        </div>
+
+        <!-- Student List Table -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-100">
+                <h2 class="text-lg font-bold text-gray-800">Student Directory</h2>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-50 text-gray-600 text-sm">
+                            <th class="px-6 py-3 font-semibold">Name</th>
+                            <th class="px-6 py-3 font-semibold">Course</th>
+                            <th class="px-6 py-3 font-semibold">Email</th>
+                            <th class="px-6 py-3 font-semibold text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody" class="divide-y divide-gray-100 text-sm text-gray-700">
+                        <!-- Dynamic rows go here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('studentForm');
+        const tableBody = document.getElementById('studentTableBody');
+        const totalStudentsEl = document.getElementById('totalStudents');
+
+        let students = JSON.parse(localStorage.getItem('codsoft_students')) || [
+            { name: 'Rahul Sharma', course: 'Computer Science', email: 'rahul@example.com' },
+            { name: 'Priya Singh', course: 'Information Tech', email: 'priya@example.com' }
+        ];
+
+        function renderStudents() {
+            tableBody.innerHTML = '';
+            students.forEach((student, index) => {
+                tableBody.innerHTML += `
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 font-medium text-gray-900">${student.name}</td>
+                        <td class="px-6 py-4">${student.course}</td>
+                        <td class="px-6 py-4 text-gray-500">${student.email}</td>
+                        <td class="px-6 py-4 text-right">
+                            <button onclick="deleteStudent(${index})" class="text-red-600 hover:text-red-800 font-medium">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            totalStudentsEl.textContent = students.length;
+            localStorage.setItem('codsoft_students', JSON.stringify(students));
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newStudent = {
+                name: document.getElementById('name').value,
+                course: document.getElementById('course').value,
+                email: document.getElementById('email').value
+            };
+            students.push(newStudent);
+            renderStudents();
+            form.reset();
+        });
+
+        function deleteStudent(index) {
+            students.splice(index, 1);
+            renderStudents();
+        }
+
+        renderStudents();
+    </script>
+</body>
+</html>
